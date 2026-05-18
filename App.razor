@@ -1,0 +1,13 @@
+﻿@using Bahçe_ve_Proje.Layout
+<Router AppAssembly="@typeof(Program).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)" />
+        <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+    </Found>
+    <NotFound>
+        <PageTitle>Bulunamadı</PageTitle>
+        <LayoutView Layout="@typeof(MainLayout)">
+            <p role="alert">Üzgünüz, aradığınız sayfa bulunamadı.</p>
+        </LayoutView>
+    </NotFound>
+</Router>

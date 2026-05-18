@@ -1,0 +1,77 @@
+﻿@page "/bitki-detay/{Id:guid}"
+@using BahceYonetim.Models
+@inject BahceServisi BahceHafizasi
+@inject NavigationManager Navigation
+
+@if (bitki != null)
+{
+    <a class="btn btn-outline-secondary mb-3" href="/">← Geri Dön</a>
+
+    <div style="background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+            <div style="font-size: 50px; background: #f8f9fa; width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid #eee;">
+                @bitki.Ikon
+            </div>
+            <div>
+                <h2 style="margin: 0; color: #333;">@bitki.Ad</h2>
+                <p style="margin: 0; color: #666; font-size: 14px;">
+                    @bitki.Tur · <span class="@bitki.DurumClass" style="font-weight: bold;">@bitki.Durum</span>
+                </p>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+            <div style="background: #f8fff9; padding: 15px; border-radius: 8px; border: 1px solid #c8e6c9;">
+                <div style="color: #666; font-size: 12px; font-weight: bold; margin-bottom: 5px;">🔬 AI Teşhisi</div>
+                <div style="font-size: 16px; font-weight: bold; color: #28a745;">@bitki.Hastalik</div>
+            </div>
+            <div style="background: #e9f7fd; padding: 15px; border-radius: 8px; border: 1px solid #bce8f1;">
+                <div style="color: #666; font-size: 12px; font-weight: bold; margin-bottom: 5px;">💧 Anlık Nem</div>
+                <div style="font-size: 16px; font-weight: bold; color: #31708f;">%@((int)bitki.NemOrani)</div>
+            </div>
+        </div>
+        <div style="background: #fff3cd; padding: 10px; border-radius: 8px; margin-bottom: 15px;">
+            <strong>👨‍🌾 Uzman Tavsiyesi:</strong> @bitki.OzelBakimOnerisi()
+        </div>
+        <div style="margin-top: 20px;">
+            <label style="font-weight: bold; margin-bottom: 8px; display: block; color: #444;">📝 Tedavi Notları & Kayıtlar</label>
+            <textarea @bind="bitki.Not" class="form-control" rows="4" placeholder="Örn: İlaçlama yapıldı, 2 gün sonra tekrar kontrol edilecek..." style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc;"></textarea>
+            
+            <button class="btn btn-primary" style="margin-top: 15px; padding: 10px 20px; font-weight: bold;" @onclick="NotuKaydet">
+                💾 Notu Kaydet
+            </button>
+        </div>
+    </div>
+}
+else
+{
+    <div style="padding: 50px; text-align: center;">
+        <h3>Bitki Bulunamadı!</h3>
+        <a href="/">Ana Sayfaya Dön</a>
+    </div>
+}
+
+@code {
+    [Parameter] public Guid Id { get; set; }
+    private Bitki? bitki;
+
+    protected override void OnInitialized()
+    {
+        // 1. DÜZELTME: O sahte "Örnek Elma" kodunu sildik.
+        // Artık tıklanan ID'ye göre gerçek listemizden (BahceHafizasi) ilgili bitkiyi çekiyoruz.
+        bitki = BahceHafizasi.BitkiGetir(Id);
+    }
+
+    // 2. DÜZELTME: Kaydet butonu artık gerçekten çalışıyor.
+    private void NotuKaydet()
+    {
+        if (bitki != null)
+        {
+            // Bahçe Servisindeki Guncelle metodunu tetikliyoruz (UPDATE işlemi)
+            BahceHafizasi.BitkiGuncelle(bitki);
+            
+            // Kullanıcıyı otomatik olarak Bahçem sayfasına geri gönderiyoruz
+            Navigation.NavigateTo("/");
+        }
+    }
+}

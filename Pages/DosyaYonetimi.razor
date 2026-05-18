@@ -1,0 +1,79 @@
+﻿@page "/dosya-yonetimi"
+@using Microsoft.AspNetCore.Components.Forms
+@using System.IO
+@inject IJSRuntime JS
+
+<h3>Bahçe ve Proje - Dosya İşlemleri (CRUD)</h3>
+
+<div class="mb-3">
+    <label class="form-label">Yeni Dosya Yükle:</label>
+    <InputFile OnChange="DosyaYukle" class="form-control" />
+</div>
+
+@if (yuklenenDosyalar.Count > 0)
+{
+    <h4>Bellekteki Dosyalar</h4>
+    <ul class="list-group">
+        @foreach (var dosya in yuklenenDosyalar)
+        {
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>@dosya.DosyaAdi (@dosya.Boyut bayt)</span>
+                <div>
+                    <button class="btn btn-warning btn-sm mx-1" @onclick="() => DosyaGuncelleVeKaydet(dosya)">
+                        İçeriği Güncelle & Kaydet
+                    </button>
+                    <button class="btn btn-danger btn-sm" @onclick="() => DosyaSil(dosya)">
+                        Sil
+                    </button>
+                </div>
+            </li>
+        }
+    </ul>
+}
+
+@code {
+    private List<DosyaModel> yuklenenDosyalar = new();
+
+    // READ & CREATE (Belleğe Alma)
+    private async Task DosyaYukle(InputFileChangeEventArgs e)
+    {
+        var browserFile = e.File;
+        if (browserFile != null)
+        {
+            // Maksimum dosya boyutunu belirliyoruz (örnek: 5MB)
+            long maxAllowedSize = 1024 * 1024 * 5;
+            
+            using var stream = browserFile.OpenReadStream(maxAllowedSize);
+            using var reader = new StreamReader(stream);
+            var icerik = await reader.ReadToEndAsync();
+
+            yuklenenDosyalar.Add(new DosyaModel
+            {
+                DosyaAdi = browserFile.Name,
+                Icerik = icerik,
+                Boyut = browserFile.Size
+            });
+        }
+    }
+
+    // DELETE (Bellekten Kaldırma)
+    private void DosyaSil(DosyaModel dosya)
+    {
+        yuklenenDosyalar.Remove(dosya);
+    }
+
+    // UPDATE & CREATE (Değiştirip Kullanıcının Cihazına İndirme)
+    private async Task DosyaGuncelleVeKaydet(DosyaModel dosya)
+    {
+        string guncelIcerik = dosya.Icerik + "\n\n[Güncellendi: " + DateTime.Now + "]";
+        
+        await JS.InvokeVoidAsync("masaustuneKaydet", dosya.DosyaAdi, guncelIcerik);
+    }
+    // Yardımcı Model
+    public class DosyaModel
+    {
+        public string DosyaAdi { get; set; } = string.Empty;
+        public string Icerik { get; set; } = string.Empty;
+        public long Boyut { get; set; }
+    }
+}
