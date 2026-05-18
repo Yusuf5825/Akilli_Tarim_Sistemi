@@ -1,6 +1,11 @@
 🌾 Akıllı Tarım Sistemi (Smart Farming System) Proje Raporu 🚜
 👤 Geliştiriciler: Yusuf Demir, İbrahim Yahya Ekinci, Yusuf Enes Işık
 
+GÖREV DAĞILIMI:
+Yusuf Demir:AI eğitimi(Python tarafı) ve projeye Entegre edilmesi(AIAnalizServisi.cs) ve Dosya Işlemleri(json tarafı,DosyaYonetimi.cs)
+İbrahim Yahya Ekinci: Fronted kısmı web sayfasının oluşturulmasi(Razor kısımlari ve html,css kısmı) ve entegre edilmesi
+Yusuf Enes Işık: Backend kısmı genel ana mimarinin yazılmasi.(Modeller ve Servis kısmı ve Program.cs)
+
 📊 Veri Seti Kaynağı: [Kaggle - PlantVillage (dataset_v2)](https://www.kaggle.com/datasets/yusuf2558/planet-village)
 
 🎯 1. Projenin Amacı ve Genel Bakış
