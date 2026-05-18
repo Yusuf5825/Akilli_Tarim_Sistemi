@@ -7,7 +7,7 @@ namespace BahceYonetim.Models
         public Guid Id { get; set; } = Guid.NewGuid();
         public string Ad { get; set; } = string.Empty;
         public BitkiTuru Tur { get; set; }
-        
+
         //Kapsülleme
         private double _nemOrani;
         public double NemOrani
@@ -15,7 +15,7 @@ namespace BahceYonetim.Models
             get { return _nemOrani; }
             set
             {
-                
+
                 if (value < 0) _nemOrani = 0;
                 else if (value > 100) _nemOrani = 100;
                 else _nemOrani = value;
@@ -28,7 +28,7 @@ namespace BahceYonetim.Models
             get { return _sicaklik; }
             set
             {
-                
+
                 if (value < -20) _sicaklik = -20;
                 else if (value > 60) _sicaklik = 60;
                 else _sicaklik = value;
@@ -104,7 +104,7 @@ namespace BahceYonetim.Models
         {
             return "Genel bitki bakımı yapın, düzenli sulayın.";
         }
-        
+
         public void DurumuGuncelle()
         {
             // Eğer bitki hastalıklıysa veya analiz bekliyorsa nem oranına göre durumu ezme
@@ -115,6 +115,6 @@ namespace BahceYonetim.Models
         }
         public string FotografBase64 { get; set; } = "";
     }
-   
+} 
 
-    }
+

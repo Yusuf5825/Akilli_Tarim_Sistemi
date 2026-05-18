@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
 namespace BahceYonetim.Models
@@ -21,7 +21,7 @@ namespace BahceYonetim.Models
 
             // 🌟 KALITIM VE POLİMORFİZM BURADA DEVREYE GİRİYOR:
             // Eğer eklenen bitki Elma, Kiraz ve Çilek ise arka planda 'MeyveAgaci' nesnesi türetiliyor
-          
+
             if (tur == BitkiTuru.Elma || tur == BitkiTuru.Kiraz || tur == BitkiTuru.Cilek)
             {
                 return new MeyveAgaci
@@ -34,7 +34,7 @@ namespace BahceYonetim.Models
                     SulamaSikligi = sulama,
                     Durum = "AI Analizi Bekliyor",
                     Hastalik = "Bilinmiyor",
-                    HasatMevsimi = tur == BitkiTuru.Kiraz || tur == BitkiTuru.Cilek ? "Yaz" : "Sonbahar", 
+                    HasatMevsimi = tur == BitkiTuru.Kiraz || tur == BitkiTuru.Cilek ? "Yaz" : "Sonbahar",
                     MeyveVeriyorMu = true
                 };
             }

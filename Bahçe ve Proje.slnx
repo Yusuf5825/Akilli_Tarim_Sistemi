@@ -1,3 +1,9 @@
+<<<<<<< HEAD
 <Solution>
   <Project Path="Bahçe ve Proje.csproj" />
 </Solution>
+=======
+<Solution>
+  <Project Path="Bahçe ve Proje/Bahçe ve Proje.csproj" />
+</Solution>
+>>>>>>> b3a56aaa5ddd0597f996c7242d8f4e67a2e81ca5

@@ -1,3 +1,4 @@
+
 ﻿using System.Net.Http;
 using System.Threading.Tasks;
 
@@ -7,7 +8,7 @@ namespace BahceYonetim.Models
     {
         private readonly HttpClient _client;
 
-        
+
         public AIAnalizServisi(HttpClient client)
         {
             _client = client;
@@ -23,7 +24,7 @@ namespace BahceYonetim.Models
                 var fileContent = new ByteArrayContent(dosyaBytes);
                 content.Add(fileContent, "file", dosyaAdi);
 
-                
+
                 var res = await _client.PostAsync("http://127.0.0.1:8000/tespit-et", content);
                 return await res.Content.ReadAsStringAsync();
             }

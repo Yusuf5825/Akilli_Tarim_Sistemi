@@ -1,4 +1,5 @@
-﻿namespace BahceYonetim.Models
+
+namespace BahceYonetim.Models
 {
     public enum BitkiTuru
     {

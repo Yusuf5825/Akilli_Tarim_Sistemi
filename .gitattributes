@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ###############################################################################
 # Set default behavior to automatically normalize line endings.
 ###############################################################################
@@ -61,3 +62,6 @@
 #*.PDF   diff=astextplain
 #*.rtf   diff=astextplain
 #*.RTF   diff=astextplain
+=======
+models/*.pt filter=lfs diff=lfs merge=lfs -text
+>>>>>>> b3a56aaa5ddd0597f996c7242d8f4e67a2e81ca5
