@@ -1,7 +1,7 @@
 🌾 Akıllı Tarım Sistemi (Smart Farming System) Proje Raporu 🚜
 👤 Geliştiriciler: Yusuf Demir, İbrahim Yahya Ekinci, Yusuf Enes Işık
 
-📊 Veri Seti Kaynağı: Kaggle - PlantVillage (dataset_v2)
+📊 Veri Seti Kaynağı: [Kaggle - PlantVillage (dataset_v2)](https://www.kaggle.com/datasets/yusuf2558/planet-village)
 
 🎯 1. Projenin Amacı ve Genel Bakış
 Bu proje, geleneksel tarım ve bahçe yönetimini modern yazılım teknolojileriyle dijitalleştirmeyi hedefleyen web tabanlı bir sistemdir. Kullanıcıların bitkilerini kolayca takip etmelerini, verilerini güvenle saklamalarını ve yapay zeka desteğiyle bitki hastalıklarını erken teşhis etmelerini sağlayan yenilikçi bir çözüm sunmaktadır.
